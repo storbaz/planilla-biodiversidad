@@ -1,0 +1,49 @@
+:root { --ink: #1d2b1f; --muted: #55645a; --line: #cfd8c8; --paper: #fafbf6; --field: #e6edd9; --deep: #3f6b35; --bad: #9c3413; --ok: #2d6a35; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+a { color: inherit; text-underline-offset: .2em; overflow-wrap: anywhere; }
+:is(a, summary, button, textarea, select, .scroll):focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+h1, h2 { line-height: 1.14; letter-spacing: -.02em; text-wrap: balance; margin: 0 0 1rem; }
+h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 800; }
+h2 { font-size: clamp(1.4rem, 2.8vw, 1.9rem); font-weight: 750; }
+section { padding-block: clamp(2.2rem, 5vw, 3.8rem); }
+.top { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; justify-content: space-between; align-items: center; padding-block: 1rem; }
+.brand { font-weight: 750; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .95rem; }
+.top [aria-current] { font-weight: 700; }
+.field { background: var(--field); border-block: .5rem solid var(--deep); }
+.hero, .split { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+.hero { align-items: center; padding-block: clamp(2.2rem, 5vw, 4rem); }
+.lede { font-size: 1.18rem; max-width: 36rem; margin: 0 0 1.6rem; }
+.button { display: inline-block; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; padding: .9rem 1.4rem; border-radius: .4rem; }
+.button:hover { background: #0d170f; }
+.meta { font-size: .92rem; margin: .8rem 0 0; }
+.tool { background: #fff; border-radius: .6rem; padding: 1.3rem; box-shadow: 0 1px 0 var(--line), 0 14px 34px #1d2b1f1f; min-width: 0; }
+.tool h2 { font-size: 1.2rem; margin-bottom: .8rem; }
+.tool form { display: grid; gap: .8rem; } .tool form[hidden], .result[hidden] { display: none; }
+.tool label { font-size: .88rem; font-weight: 600; display: grid; gap: .25rem; min-width: 0; }
+.tool :is(textarea, select) { font: inherit; font-weight: 400; color: inherit; width: 100%; padding: .5rem .6rem; border: 1px solid #83957f; border-radius: .3rem; background: #fff; }
+.tool textarea { font: .95rem/1.5 Consolas, ui-monospace, monospace; min-height: 8.5rem; resize: vertical; white-space: pre; overflow: auto; tab-size: 12; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: end; }
+.result table { font-size: .92rem; margin: .6rem 0 0; } .result .scroll { max-height: 18rem; }
+.result :is(th, td) { padding: .45rem .8rem .45rem 0; } .result td:not(.name) { font-variant-numeric: tabular-nums; }
+.result small { display: block; color: var(--muted); } .result .bad small { color: var(--bad); font-weight: 600; }
+.result p { margin: 1rem 0 0; font-weight: 700; } .actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: 1rem; }
+button { font: inherit; font-weight: 700; background: var(--ink); color: #fff; border: 0; border-radius: .4rem; padding: .7rem 1.1rem; cursor: pointer; } button:hover { background: #0d170f; }
+ul { padding-left: 1.2rem; margin: 0; } li + li { margin-top: .4rem; }
+.note { color: var(--muted); max-width: 46rem; margin: 1.1rem 0 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--line); }
+thead th { border-bottom: 2px solid var(--ink); } tbody th { font-weight: 650; }
+.app { background: var(--ink); color: #fff; }
+.app .button { background: #fff; color: var(--ink); } .app .button:hover { background: var(--field); }
+.app a:focus-visible { outline-color: #fff; }
+.price { align-self: center; } .price strong { display: block; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-bottom: .5rem; } .price p { margin: 0 0 1.2rem; }
+.faq details { border-top: 1px solid var(--line); padding: .9rem 0; max-width: 46rem; }
+summary { font-weight: 700; cursor: pointer; } .faq p { margin: .5rem 0 0; color: var(--muted); }
+.thanks { min-height: 60vh; } .thanks p { max-width: 38rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--muted); font-size: .92rem; }
+@media (max-width: 34rem) { table { font-size: .92rem; } th, td { padding-right: .6rem; } }
+@media (min-width: 50rem) { .hero { grid-template-columns: 1fr 1.25fr; } .split { grid-template-columns: 1fr 1fr; } }

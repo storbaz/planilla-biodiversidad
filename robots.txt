@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://biodiversidad.storbaz.com/sitemap.xml
